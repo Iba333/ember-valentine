@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Ember ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff2d55,#ff6b8a,#ffb3c1);
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  width:400px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  position:relative;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+.name{
+  color:#ff2d55;
+  font-weight:bold;
+}
+
+.buttons{
+  position:relative;
+  height:120px;
+}
+
+button{
+  padding:12px 22px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+#yes{
+  background:#ff2d55;
+  color:white;
+}
+
+#yes:hover{
+  transform:scale(1.05);
+}
+
+#no{
+  background:black;
+  color:white;
+  position:absolute;
+  left:200px;
+  top:0;
+}
+
+.message{
+  margin-top:20px;
+  font-weight:bold;
+  font-size:18px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Ember 💘<br>Will you be my Valentine?</h1>
+
+  <div class="buttons" id="area">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙅</button>
+  </div>
+
+  <div class="message" id="msg">
+    YAYYY Ember!!! ❤️🥰  
+    You just made my day.
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const area = document.getElementById("area");
+const msg = document.getElementById("msg");
+
+function moveButton(){
+  const areaRect = area.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const maxX = areaRect.width - btnRect.width;
+  const maxY = areaRect.height - btnRect.height;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("click", (e)=>{
+  e.preventDefault();
+  moveButton();
+});
+
+yesBtn.addEventListener("click", ()=>{
+  msg.style.display = "block";
+  noBtn.style.display = "none";
+  yesBtn.innerText = "YES!! ❤️";
+});
+</script>
+
+</body>
+</html>
